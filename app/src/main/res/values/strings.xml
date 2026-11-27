@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">OptionLock</string>
+
+    <!-- Notification du service -->
+    <string name="notif_channel_name">Protection</string>
+    <string name="notif_channel_desc">Shows that OptionLock is protecting your apps.</string>
+    <string name="notif_title">Protection on</string>
+    <string name="notif_text">OptionLock is watching your locked apps.</string>
+
+    <!-- Code PIN -->
+    <string name="setup_title">Create your PIN</string>
+    <string name="setup_subtitle">4 to 6 digits</string>
+    <string name="setup_confirm_title">Confirm your PIN</string>
+    <string name="setup_mismatch">The PINs don’t match. Please start again.</string>
+    <string name="unlock_title">Enter your PIN</string>
+    <string name="unlock_wrong">Wrong PIN</string>
+    <string name="lockout_message">Too many attempts. Try again in %1$d s.</string>
+    <string name="lock_target_locked">%1$s is locked</string>
+    <string name="pin_delete">Delete</string>
+    <string name="pin_ok">OK</string>
+    <string name="pin_digits_entered">%1$d digits entered</string>
+
+    <!-- Navigation -->
+    <string name="nav_apps">Apps</string>
+    <string name="nav_protection">Protection</string>
+    <string name="nav_diagnostics">Diagnostics</string>
+
+    <!-- Applications -->
+    <string name="apps_search">Search apps</string>
+    <string name="apps_loading">Loading apps…</string>
+    <string name="apps_empty">No app found</string>
+    <plurals name="apps_locked_count">
+        <item quantity="one">%1$d app locked</item>
+        <item quantity="other">%1$d apps locked</item>
+    </plurals>
+
+    <!-- Protection -->
+    <string name="protection_switch">Turn on protection</string>
+    <string name="protection_requires">First grant usage access and display over other apps.</string>
+    <string name="perm_section">Permissions</string>
+    <string name="perm_usage_title">Usage access</string>
+    <string name="perm_usage_desc">Lets OptionLock know which app is open.</string>
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Lets OptionLock show the unlock screen.</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Shows the protection notification.</string>
+    <string name="perm_battery_title">Battery optimization</string>
+    <string name="perm_battery_desc">Recommended: exclude OptionLock so the system does not stop the protection.</string>
+    <string name="perm_granted">Granted</string>
+    <string name="perm_grant">Grant</string>
+    <string name="perm_battery_open">Open settings</string>
+    <string name="relock_section">Re-lock</string>
+    <string name="relock_immediate">As soon as I leave the app</string>
+    <string name="relock_screen_off">When the screen turns off</string>
+    <string name="relock_1">After 1 minute</string>
+    <string name="relock_5">After 5 minutes</string>
+    <string name="relock_15">After 15 minutes</string>
+    <string name="relock_note">Turning the screen off always re-locks every app.</string>
+
+    <!-- Diagnostic -->
+    <string name="diag_title">Latency measurement (RNF-01)</string>
+    <string name="diag_intro">Open a locked app several times (at least 50 times for test QA-04), then come back here.</string>
+    <plurals name="diag_samples">
+        <item quantity="one">%1$d measurement</item>
+        <item quantity="other">%1$d measurements</item>
+    </plurals>
+    <string name="diag_detection">Detection (event → service)</string>
+    <string name="diag_display">Display (event → screen shown)</string>
+    <string name="diag_p50">p50</string>
+    <string name="diag_p95">p95 (target ≤ 200 ms)</string>
+    <string name="diag_p99">p99 (target ≤ 400 ms)</string>
+    <string name="diag_p95_short" translatable="false">p95</string>
+    <string name="diag_p99_short" translatable="false">p99</string>
+    <string name="diag_max">max</string>
+    <string name="diag_ms">%1$d ms</string>
+    <string name="diag_share">Share (CSV)</string>
+    <string name="diag_reset">Reset</string>
+    <string name="diag_none">No measurement yet.</string>
+    <string name="diag_share_title">OptionLock latency measurements</string>
+</resources>
