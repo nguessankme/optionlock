@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OptionLock" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ol_blue_dark</item>
+    </style>
+
+    <style name="Theme.OptionLock.Lock">
+        <item name="android:windowBackground">@color/ol_blue</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

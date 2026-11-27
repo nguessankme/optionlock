@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OptionLock" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ol_background</item>
+    </style>
+
+    <!-- Fond bleu dès l'ouverture : évite un flash blanc au-dessus de l'app verrouillée. -->
+    <style name="Theme.OptionLock.Lock">
+        <item name="android:windowBackground">@color/ol_blue</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
