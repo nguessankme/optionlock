@@ -76,4 +76,24 @@
     <string name="diag_reset">Réinitialiser</string>
     <string name="diag_none">Aucune mesure pour l’instant.</string>
     <string name="diag_share_title">Mesures de latence OptionLock</string>
+
+    <!-- Applications récentes -->
+    <string name="recents_section">Applications récentes</string>
+    <string name="recents_guard_title">Masquer l’écran des applications récentes</string>
+    <string name="recents_guard_desc">Recouvre l’écran des applications récentes par la saisie du code PIN lorsqu’il peut afficher une application verrouillée.</string>
+    <string name="recents_locked_title">Les applications récentes sont verrouillées</string>
+    <string name="perm_a11y_title">Service d’accessibilité OptionLock</string>
+    <string name="perm_a11y_desc">Nécessaire pour détecter l’ouverture des applications récentes.</string>
+    <string name="perm_a11y_restricted">Version de test installée hors Play Store : si l’interrupteur est grisé, ouvrez Paramètres › Applications › OptionLock, menu ⋮ › Autoriser les paramètres restreints, puis réessayez.</string>
+    <string name="a11y_disclosure_title">Utilisation du service d’accessibilité</string>
+    <string name="a11y_disclosure_text">Pour masquer l’écran des applications récentes, OptionLock utilise le service d’accessibilité d’Android. Il détecte uniquement la fenêtre affichée (son nom), jamais le contenu de vos applications, et aucune donnée ne quitte votre téléphone. Vous pouvez le désactiver à tout moment.</string>
+    <string name="a11y_disclosure_accept">Continuer</string>
+    <string name="a11y_disclosure_cancel">Annuler</string>
+    <string name="a11y_service_label">OptionLock – applications récentes</string>
+    <string name="a11y_service_description">Recouvre l’écran des applications récentes lorsqu’il peut afficher une application verrouillée par OptionLock. Lit uniquement le nom des fenêtres, jamais le contenu des applications ; aucune donnée ne quitte le téléphone.</string>
+    <string name="diag_windows_title">Détection des applications récentes</string>
+    <string name="diag_windows_intro">Dernières fenêtres vues par le service d’accessibilité. Si l’écran des applications récentes n’est pas masqué sur votre téléphone, partagez ce journal.</string>
+    <string name="diag_windows_none">Aucune fenêtre vue pour l’instant (service désactivé ou pas encore utilisé).</string>
+    <string name="diag_windows_share">Partager le journal</string>
+    <string name="diag_windows_share_title">Journal des fenêtres OptionLock</string>
 </resources>

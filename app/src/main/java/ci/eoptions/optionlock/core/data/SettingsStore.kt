@@ -41,6 +41,7 @@ class SettingsStore(context: Context) {
         val RELOCK = stringPreferencesKey("relock_mode")
         val FAILURES = intPreferencesKey("failed_attempts")
         val LOCKOUT_UNTIL = longPreferencesKey("lockout_until")
+        val RECENTS_GUARD = booleanPreferencesKey("recents_guard")
     }
 
     private val data: Flow<Preferences> = store.data.catch { error ->
@@ -64,6 +65,10 @@ class SettingsStore(context: Context) {
         prefs[Keys.RELOCK]?.let { name -> RelockMode.entries.firstOrNull { it.name == name } }
             ?: RelockMode.IMMEDIATE
     }.distinctUntilChanged()
+
+    /** Option « Masquer l'écran des applications récentes » (désactivée par défaut). */
+    val recentsGuard: Flow<Boolean> =
+        data.map { it[Keys.RECENTS_GUARD] ?: false }.distinctUntilChanged()
 
     val bruteForceState: Flow<BruteForceState> = data.map { prefs ->
         BruteForceState(
@@ -93,6 +98,10 @@ class SettingsStore(context: Context) {
 
     suspend fun setRelockMode(mode: RelockMode) {
         store.edit { it[Keys.RELOCK] = mode.name }
+    }
+
+    suspend fun setRecentsGuard(enabled: Boolean) {
+        store.edit { it[Keys.RECENTS_GUARD] = enabled }
     }
 
     suspend fun saveBruteForceState(state: BruteForceState) {

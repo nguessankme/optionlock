@@ -1,5 +1,6 @@
 package ci.eoptions.optionlock.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,15 +28,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ci.eoptions.optionlock.AppContainer
 import ci.eoptions.optionlock.R
 import ci.eoptions.optionlock.diagnostics.LatencySample
 import ci.eoptions.optionlock.diagnostics.LatencyStats
 import ci.eoptions.optionlock.diagnostics.LatencySummary
+import ci.eoptions.optionlock.recents.WindowEventLog
 import ci.eoptions.optionlock.ui.theme.OlGreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -68,37 +72,79 @@ fun DiagnosticsScreen(container: AppContainer) {
         val display = LatencyStats.summarize(samples.map { it.displayMs })
         if (detection == null || display == null) {
             Text(stringResource(R.string.diag_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            return@Column
+        } else {
+            Text(
+                context.resources.getQuantityString(R.plurals.diag_samples, samples.size, samples.size),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Spacer(Modifier.height(8.dp))
+            StatsCard(stringResource(R.string.diag_display), display, withTargets = true)
+            Spacer(Modifier.height(12.dp))
+            StatsCard(stringResource(R.string.diag_detection), detection, withTargets = false)
+            Spacer(Modifier.height(16.dp))
+
+            val shareTitle = stringResource(R.string.diag_share_title)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = {
+                    context.shareText(shareTitle, container.latency.toCsv(samples))
+                }) { Text(stringResource(R.string.diag_share)) }
+                OutlinedButton(onClick = {
+                    scope.launch {
+                        withContext(Dispatchers.IO) { container.latency.clear() }
+                        refresh++
+                    }
+                }) { Text(stringResource(R.string.diag_reset)) }
+            }
         }
 
-        Text(
-            context.resources.getQuantityString(R.plurals.diag_samples, samples.size, samples.size),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.secondary,
-        )
-        Spacer(Modifier.height(8.dp))
-        StatsCard(stringResource(R.string.diag_display), display, withTargets = true)
-        Spacer(Modifier.height(12.dp))
-        StatsCard(stringResource(R.string.diag_detection), detection, withTargets = false)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(32.dp))
+        WindowLogSection()
+    }
+}
 
-        val shareTitle = stringResource(R.string.diag_share_title)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = {
-                val send = Intent(Intent.ACTION_SEND)
-                    .setType("text/plain")
-                    .putExtra(Intent.EXTRA_SUBJECT, shareTitle)
-                    .putExtra(Intent.EXTRA_TEXT, container.latency.toCsv(samples))
-                runCatching { context.startActivity(Intent.createChooser(send, shareTitle)) }
-            }) { Text(stringResource(R.string.diag_share)) }
-            OutlinedButton(onClick = {
-                scope.launch {
-                    withContext(Dispatchers.IO) { container.latency.clear() }
-                    refresh++
-                }
-            }) { Text(stringResource(R.string.diag_reset)) }
+/** Journal des fenêtres vues par le service d'accessibilité (option « Masquer les récentes »). */
+@Composable
+private fun WindowLogSection() {
+    val context = LocalContext.current
+    val entries by WindowEventLog.entries.collectAsStateWithLifecycle()
+
+    Text(stringResource(R.string.diag_windows_title), style = MaterialTheme.typography.titleLarge)
+    Spacer(Modifier.height(8.dp))
+    Text(stringResource(R.string.diag_windows_intro), style = MaterialTheme.typography.bodyMedium)
+    Spacer(Modifier.height(12.dp))
+    if (entries.isEmpty()) {
+        Text(stringResource(R.string.diag_windows_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp)) {
+            entries.takeLast(12).asReversed().forEach { entry ->
+                Text(
+                    text = (if (entry.recents) "● " else "") + entry.packageName + " / " +
+                        entry.className.substringAfterLast('.') +
+                        (if (entry.texts.isNotBlank()) " — " + entry.texts else ""),
+                    style = MaterialTheme.typography.bodySmall,
+                    fontFamily = FontFamily.Monospace,
+                    color = if (entry.recents) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(vertical = 2.dp),
+                )
+            }
         }
     }
+    Spacer(Modifier.height(12.dp))
+    val shareTitle = stringResource(R.string.diag_windows_share_title)
+    OutlinedButton(onClick = { context.shareText(shareTitle, WindowEventLog.toText(entries)) }) {
+        Text(stringResource(R.string.diag_windows_share))
+    }
+}
+
+private fun Context.shareText(title: String, text: String) {
+    val send = Intent(Intent.ACTION_SEND)
+        .setType("text/plain")
+        .putExtra(Intent.EXTRA_SUBJECT, title)
+        .putExtra(Intent.EXTRA_TEXT, text)
+    runCatching { startActivity(Intent.createChooser(send, title)) }
 }
 
 @Composable

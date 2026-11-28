@@ -18,12 +18,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,7 +57,13 @@ fun ProtectionScreen(container: AppContainer) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var status by remember { mutableStateOf(Permissions.status(context)) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { status = Permissions.status(context) }
+    var a11yEnabled by remember { mutableStateOf(Permissions.isRecentsServiceEnabled(context)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        status = Permissions.status(context)
+        a11yEnabled = Permissions.isRecentsServiceEnabled(context)
+    }
+    val recentsGuard by container.settings.recentsGuard.collectAsStateWithLifecycle(initialValue = false)
+    var showDisclosure by remember { mutableStateOf(false) }
 
     val enabled by container.settings.protectionEnabled.collectAsStateWithLifecycle(initialValue = false)
     val mode by container.settings.relockMode.collectAsStateWithLifecycle(initialValue = RelockMode.IMMEDIATE)
@@ -121,6 +129,40 @@ fun ProtectionScreen(container: AppContainer) {
             context.openSettings(Permissions.batteryOptimizationIntent())
         }
 
+        SectionTitle(R.string.recents_section)
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.recents_guard_title), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.recents_guard_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Switch(
+                checked = recentsGuard,
+                onCheckedChange = { on ->
+                    if (on && !a11yEnabled) {
+                        // Google Play : information explicite avant toute activation de l'accessibilité.
+                        showDisclosure = true
+                    } else {
+                        scope.launch { container.settings.setRecentsGuard(on) }
+                    }
+                },
+            )
+        }
+        if (recentsGuard && !a11yEnabled) {
+            PermissionRow(R.string.perm_a11y_title, R.string.perm_a11y_desc, granted = false) {
+                context.openSettings(Permissions.accessibilitySettingsIntent())
+            }
+            Text(
+                stringResource(R.string.perm_a11y_restricted),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
         SectionTitle(R.string.relock_section)
         RelockMode.entries.forEach { option ->
             Row(
@@ -144,6 +186,26 @@ fun ProtectionScreen(container: AppContainer) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp),
+        )
+    }
+
+    if (showDisclosure) {
+        AlertDialog(
+            onDismissRequest = { showDisclosure = false },
+            title = { Text(stringResource(R.string.a11y_disclosure_title)) },
+            text = { Text(stringResource(R.string.a11y_disclosure_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showDisclosure = false
+                    scope.launch { container.settings.setRecentsGuard(true) }
+                    context.openSettings(Permissions.accessibilitySettingsIntent())
+                }) { Text(stringResource(R.string.a11y_disclosure_accept)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDisclosure = false }) {
+                    Text(stringResource(R.string.a11y_disclosure_cancel))
+                }
+            },
         )
     }
 }

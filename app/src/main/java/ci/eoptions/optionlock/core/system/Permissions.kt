@@ -2,6 +2,7 @@ package ci.eoptions.optionlock.core.system
 
 import android.Manifest
 import android.app.AppOpsManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import ci.eoptions.optionlock.recents.RecentsGuardService
 
 /** État des autorisations nécessaires au moteur de verrouillage (RF-07, RF-21). */
 data class PermissionStatus(
@@ -64,4 +66,16 @@ object Permissions {
 
     /** Liste des applications exclues de l'optimisation (sans permission spéciale). */
     fun batteryOptimizationIntent() = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+
+    /** Le service d'accessibilité d'OptionLock (masquage des récentes) est-il activé ? */
+    fun isRecentsServiceEnabled(context: Context): Boolean {
+        val enabled = Settings.Secure.getString(
+            context.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+        ) ?: return false
+        val expected = ComponentName(context, RecentsGuardService::class.java)
+        return enabled.split(':').any { ComponentName.unflattenFromString(it) == expected }
+    }
+
+    fun accessibilitySettingsIntent() = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 }

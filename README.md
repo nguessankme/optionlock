@@ -21,6 +21,7 @@ Objectif : valider la faisabilité de l'interception et mesurer la latence réel
 | Redémarrage après démarrage de l'appareil | RG-01 | Fait (hors Direct Boot) |
 | Assistant d'autorisations | RF-21 | Partiel |
 | Écran Diagnostic : p50 / p95 / p99 de la latence | RNF-01, QA-04 | Fait |
+| Option « Masquer l'écran des applications récentes » (service d'accessibilité) | Nouvelle exigence | Prototype |
 
 Hors sprint 1 : coffre-fort, biométrie, récupération par e-mail, selfie d'intrus, camouflage, profils, stockage chiffré, découpage en modules et Hilt.
 
@@ -42,6 +43,20 @@ Pour ajouter le wrapper Gradle au dépôt, lancer une fois le workflow **Génér
 
 Le délai mesuré va de l'horodatage système de l'ouverture de l'application jusqu'à la première image de l'écran de déverrouillage.
 Il ne tient pas compte du temps d'affichage de l'application cible elle-même : la vérification visuelle par enregistrement d'écran à 60 i/s reste nécessaire pour la recette.
+
+## Option « Masquer l'écran des applications récentes »
+
+Android ne permet pas à une application tierce de masquer l'aperçu d'une autre application dans les récentes.
+Quand l'option est activée (onglet **Protection**), un service d'accessibilité détecte l'ouverture de l'écran des récentes
+et le recouvre entièrement par la saisie du code PIN, dès qu'une application verrouillée a pu y apparaître.
+
+- Le service ne lit que le paquet, la classe et le titre des fenêtres, jamais le contenu des applications.
+- Une information explicite est affichée avant l'activation (exigence Google Play).
+- APK de test installé hors Play Store : si l'interrupteur d'accessibilité est grisé, ouvrir
+  Paramètres › Applications › OptionLock › menu ⋮ › *Autoriser les paramètres restreints*.
+- La détection varie selon les constructeurs : l'écran **Diagnostic** affiche les dernières fenêtres vues
+  (les lignes marquées ● sont reconnues comme écran des récentes) et permet de partager ce journal.
+- Limite connue : une application verrouillée retirée des récentes continue de déclencher le masquage jusqu'au redémarrage.
 
 ## Identité visuelle
 

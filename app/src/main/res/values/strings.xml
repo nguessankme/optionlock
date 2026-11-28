@@ -78,4 +78,24 @@
     <string name="diag_reset">Reset</string>
     <string name="diag_none">No measurement yet.</string>
     <string name="diag_share_title">OptionLock latency measurements</string>
+
+    <!-- Applications récentes -->
+    <string name="recents_section">Recent apps</string>
+    <string name="recents_guard_title">Hide the recent apps screen</string>
+    <string name="recents_guard_desc">Covers the recent apps screen with the PIN screen when it may show a locked app.</string>
+    <string name="recents_locked_title">Recent apps are locked</string>
+    <string name="perm_a11y_title">OptionLock accessibility service</string>
+    <string name="perm_a11y_desc">Required to detect when the recent apps screen opens.</string>
+    <string name="perm_a11y_restricted">Test version installed outside the Play Store: if the switch is greyed out, open Settings › Apps › OptionLock, menu ⋮ › Allow restricted settings, then try again.</string>
+    <string name="a11y_disclosure_title">Use of the accessibility service</string>
+    <string name="a11y_disclosure_text">To hide the recent apps screen, OptionLock uses the Android accessibility service. It only detects which window is displayed (its name), never the content of your apps, and no data leaves your phone. You can turn it off at any time.</string>
+    <string name="a11y_disclosure_accept">Continue</string>
+    <string name="a11y_disclosure_cancel">Cancel</string>
+    <string name="a11y_service_label">OptionLock – recent apps</string>
+    <string name="a11y_service_description">Covers the recent apps screen when it may show an app locked by OptionLock. Reads only window names, never app content; no data leaves the phone.</string>
+    <string name="diag_windows_title">Recent apps detection</string>
+    <string name="diag_windows_intro">Last windows seen by the accessibility service. If the recent apps screen is not covered on your phone, share this log.</string>
+    <string name="diag_windows_none">No window seen yet (service off or not used yet).</string>
+    <string name="diag_windows_share">Share the log</string>
+    <string name="diag_windows_share_title">OptionLock window log</string>
 </resources>
